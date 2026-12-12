@@ -17,6 +17,9 @@
   --on-green: #ffffff;
   --on-red: #ffffff;
   --on-blue: #ffffff;
+  --action: #176b57;
+  --action-hover: #115a48;
+  --on-action: #ffffff;
   --field: #fbfcfb;
   --panel-subtle: #f0f3f0;
   --rail: #f7f9f7;
@@ -24,7 +27,6 @@
   --hover-glass: rgba(255,255,255,.55);
   --focus: #e68f47;
   --success: #43a67d;
-  --green-hover: #115a48;
   --hover-line: #a9b8b0;
   --shadow: 0 24px 70px rgba(21, 35, 29, .09);
   --font-body: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -50,6 +52,9 @@
   --on-green: #08140f;
   --on-red: #1b0808;
   --on-blue: #08111a;
+  --action: #3f6daf;
+  --action-hover: #4a75b5;
+  --on-action: #ffffff;
   --field: #11151b;
   --panel-subtle: #141820;
   --rail: #12161c;
@@ -57,7 +62,6 @@
   --hover-glass: rgba(43,50,61,.82);
   --focus: #ffad68;
   --success: #65c59d;
-  --green-hover: #5bb490;
   --hover-line: #596473;
   --shadow: 0 24px 70px rgba(0, 0, 0, .3);
 }
@@ -106,8 +110,8 @@ main { width: min(1240px, calc(100% - 48px)); margin: 0 auto; padding: 70px 0 10
 .landing-copy > p:nth-of-type(2) { max-width: 610px; margin-top: 24px; color: var(--muted); font-size: 15px; line-height: 1.7; }
 .landing-actions { margin-top: 31px; display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
 .landing-actions a { min-height: 45px; padding: 0 17px; display: inline-flex; align-items: center; gap: 24px; border-radius: 9px; font-size: 11px; font-weight: 850; text-decoration: none; }
-.primary-action { color: var(--on-green); background: var(--green); }
-.primary-action:hover { background: var(--green-hover); }
+.primary-action { color: var(--on-action); background: var(--action); }
+.primary-action:hover { background: var(--action-hover); }
 .secondary-action { border: 1px solid var(--line); background: var(--surface); }
 .secondary-action:hover { border-color: var(--hover-line); }
 .landing-disclosure { margin-top: 20px; display: flex; align-items: center; gap: 9px; color: var(--muted); font-size: 9px; }
@@ -160,7 +164,7 @@ footer a { color: var(--ink); font-weight: 750; text-underline-offset: 4px; }
 .knowledge-header label { color: var(--muted); font-size: 9px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
 .knowledge-header form > div { display: grid; grid-template-columns: 1fr auto; }
 .knowledge-header input { min-width: 0; height: 42px; padding: 0 12px; border: 1px solid var(--line); border-right: 0; border-radius: 9px 0 0 9px; color: var(--ink); background: var(--surface); font: inherit; font-size: 11px; }
-.knowledge-header button { padding: 0 16px; border: 0; border-radius: 0 9px 9px 0; color: var(--on-green); background: var(--green); cursor: pointer; font-size: 10px; font-weight: 850; }
+.knowledge-header button { padding: 0 16px; border: 0; border-radius: 0 9px 9px 0; color: var(--on-action); background: var(--action); cursor: pointer; font-size: 10px; font-weight: 850; }
 .knowledge-browser { min-height: 610px; margin-top: 28px; display: grid; grid-template-columns: 330px 1fr; overflow: hidden; border: 1px solid var(--line); border-radius: 13px; background: var(--surface); box-shadow: 0 12px 40px rgba(21,35,29,.07); }
 .knowledge-browser > aside { padding: 23px 14px; border-right: 1px solid var(--line); background: var(--panel-subtle); }
 .knowledge-browser > aside > div { padding: 0 9px 17px; display: flex; align-items: center; justify-content: space-between; }
@@ -202,7 +206,7 @@ footer a { color: var(--ink); font-weight: 750; text-underline-offset: 4px; }
 .architecture-notes code { display: inline-block; margin: 3px 5px 3px 0; color: var(--ink); font-size: 10px; }
 
 .chat-launcher { position: fixed; right: 24px; bottom: 24px; z-index: 20; min-height: 46px; padding: 0 17px; display: flex; align-items: center; gap: 9px; border: 0; border-radius: 999px; color: var(--on-ink); background: var(--ink); box-shadow: 0 12px 35px rgba(21,35,29,.25); cursor: pointer; font-size: 11px; font-weight: 850; }
-.chat-launcher:hover { background: var(--green); }
+.chat-launcher:hover { color: var(--on-action); background: var(--action); }
 .chat-launcher span { color: #7fd0ae; }
 .chat-dialog { width: min(520px, calc(100% - 24px)); height: min(820px, calc(100dvh - 24px)); max-width: none; max-height: none; margin: auto 12px 12px auto; padding: 0; border: 1px solid var(--line); border-radius: 18px; color: var(--ink); background: var(--surface); box-shadow: 0 30px 90px rgba(21,35,29,.28); }
 .chat-dialog::backdrop { background: rgba(21,35,29,.32); backdrop-filter: blur(2px); }
@@ -232,7 +236,7 @@ footer a { color: var(--ink); font-weight: 750; text-underline-offset: 4px; }
 .chat-form > label, .chat-settings label > span { color: var(--muted); font-size: 9px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
 .chat-form > div { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
 .chat-form textarea { min-height: 58px; max-height: 120px; padding: 10px 11px; resize: vertical; border: 1px solid var(--line); border-radius: 9px; color: var(--ink); background: var(--field); font: inherit; font-size: 12px; line-height: 1.45; }
-.chat-form button { align-self: stretch; padding: 0 16px; border: 0; border-radius: 9px; color: var(--on-green); background: var(--green); cursor: pointer; font-size: 10px; font-weight: 850; }
+.chat-form button { align-self: stretch; padding: 0 16px; border: 0; border-radius: 9px; color: var(--on-action); background: var(--action); cursor: pointer; font-size: 10px; font-weight: 850; }
 .chat-form button:disabled { cursor: wait; opacity: .65; }
 .chat-settings { margin-top: 14px; font-size: 10px; }
 .chat-settings summary { cursor: pointer; color: var(--ink); font-weight: 800; }
@@ -263,8 +267,8 @@ footer a { color: var(--ink); font-weight: 750; text-underline-offset: 4px; }
 .intake-panel input::placeholder, .intake-panel textarea::placeholder { color: #98a29d; }
 .privacy-note { padding: 15px 17px; display: grid; gap: 4px; border-left: 3px solid var(--amber); color: var(--muted); background: var(--amber-soft); font-size: 11px; line-height: 1.45; }
 .privacy-note strong { color: var(--ink); }
-.submit-request { min-height: 47px; padding: 0 18px; display: inline-flex; align-items: center; justify-content: center; justify-self: start; gap: 10px; border: 0; border-radius: 10px; color: var(--on-green); background: var(--green); cursor: pointer; font: inherit; font-size: 12px; font-weight: 850; }
-.submit-request:hover { background: var(--green-hover); }
+.submit-request { min-height: 47px; padding: 0 18px; display: inline-flex; align-items: center; justify-content: center; justify-self: start; gap: 10px; border: 0; border-radius: 10px; color: var(--on-action); background: var(--action); cursor: pointer; font: inherit; font-size: 12px; font-weight: 850; }
+.submit-request:hover { background: var(--action-hover); }
 .submit-request:disabled { cursor: wait; opacity: .65; }
 .submit-request small { font-size: 10px; }
 .htmx-indicator { display: none; }
@@ -418,8 +422,8 @@ footer a { color: var(--ink); font-weight: 750; text-underline-offset: 4px; }
 .proposal { padding: 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
 .proposal.needs-decision { border-color: #e2c48f; box-shadow: inset 3px 0 0 var(--amber); }
 .proposal-action { margin: 6px 0 10px; font-size: 13px; font-weight: 650; line-height: 1.45; }
-.approve-button { width: 100%; height: 34px; margin-top: 12px; border: 0; border-radius: 6px; color: var(--on-green); background: var(--green); cursor: pointer; font-size: 12px; font-weight: 750; }
-.approve-button:hover { background: var(--green-hover); }
+.approve-button { width: 100%; height: 34px; margin-top: 12px; border: 0; border-radius: 6px; color: var(--on-action); background: var(--action); cursor: pointer; font-size: 12px; font-weight: 750; }
+.approve-button:hover { background: var(--action-hover); }
 .approved-mark { margin-top: 12px; display: flex; align-items: center; gap: 7px; color: var(--green); font-size: 12px; font-weight: 750; }
 .approved-mark span { width: 20px; height: 20px; display: grid; place-items: center; border-radius: 50%; background: var(--green-soft); font-size: 11px; }
 .props { margin-top: 6px; }
