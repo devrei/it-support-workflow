@@ -38,7 +38,7 @@ The assistant cannot execute changes. Go validates tool names and arguments, sco
 
 The compiled article corpus is also human-browsable at `/knowledge`. Each approved article has a stable `/knowledge/{article-id}` route, visible source metadata, and server-side search using the same retrieval index available to the assistant.
 
-The landing-page capability illustrations are AI-generated project assets. They depict the actual workflow concepts—intake routing, cited retrieval, and approval-gated action—and contain no real people, systems, or interface data.
+The landing-page capability illustrations and architecture-stage icons are AI-generated project assets. They depict the actual workflow concepts—intake routing, cited retrieval, read-only inspection, recommendations, and approval-gated action—and contain no real people, systems, or interface data.
 
 ## Run locally
 

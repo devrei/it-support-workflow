@@ -87,11 +87,12 @@ templ HowItWorks() {
 			<p>The assistant is useful because it can retrieve approved guidance and choose bounded tools—not because it can bypass support policy.</p>
 		</div>
 		<ol class="architecture-flow">
-			<li><span>01</span><strong>Retrieve</strong><p>Search a small, approved support corpus and return cited passages to the model.</p></li>
-			<li><span>02</span><strong>Inspect</strong><p>Read synthetic account and device state through validated, session-scoped tools.</p></li>
-			<li><span>03</span><strong>Recommend</strong><p>Explain the likely issue and propose a next diagnostic step without silently changing state.</p></li>
-			<li><span>04</span><strong>Control</strong><p>Apply deterministic routing, human approval, permission checks, and an audit trail.</p></li>
+			<li><span>01</span><img src="/assets/images/stage-retrieve.webp" width="512" height="512" loading="lazy" decoding="async" alt="Approved support articles under a magnifying glass with a citation link."/><strong>Retrieve</strong><p>Search a small, approved support corpus and return cited passages to the model.</p></li>
+			<li><span>02</span><img src="/assets/images/stage-inspect.webp" width="512" height="512" loading="lazy" decoding="async" alt="A mock account and managed laptop being inspected through a read-only lens."/><strong>Inspect</strong><p>Read synthetic account and device state through validated, session-scoped tools.</p></li>
+			<li><span>03</span><img src="/assets/images/stage-recommend.webp" width="512" height="512" loading="lazy" decoding="async" alt="A recommendation card proposing a path that stops before an action gate."/><strong>Recommend</strong><p>Explain the likely issue and propose a next diagnostic step without silently changing state.</p></li>
+			<li><span>04</span><img src="/assets/images/stage-control.webp" width="512" height="512" loading="lazy" decoding="async" alt="A protected approval gate leading into connected audit records."/><strong>Control</strong><p>Apply deterministic routing, human approval, permission checks, and an audit trail.</p></li>
 		</ol>
+		<p class="asset-disclosure">AI-generated illustrations for this synthetic workflow demonstration.</p>
 		<div class="architecture-notes">
 			<div><p class="eyebrow">Available AI tools</p><p><code>search_knowledge</code> <code>lookup_account</code> <code>lookup_device</code></p></div>
 			<div><p class="eyebrow">Deliberate boundary</p><p>All people, systems, data, and actions are synthetic. The chat cannot make changes.</p></div>
