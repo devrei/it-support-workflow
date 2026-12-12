@@ -1,0 +1,25 @@
+# Original and generated datasets
+/artifact/kaggle/*
+!/artifact/kaggle/README.md
+/data/derived/*
+!/data/derived/README.md
+/data/*.db
+/data/*.db-shm
+/data/*.db-wal
+
+# Local secrets and environment
+.env
+.env.*
+!.env.example
+
+# Dependencies and build output
+node_modules/
+.next/
+dist/
+build/
+coverage/
+
+# Editors and operating systems
+.DS_Store
+*.swp
+
