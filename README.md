@@ -54,6 +54,18 @@ Open the landing page at [http://localhost:8080](http://localhost:8080), then en
 
 Use **Requester intake** in the header to submit fictional data, then open the resulting ticket in **Agent dashboard**. Local SQLite state is written to `data/demo.db` and is ignored by Git.
 
+## Sharing metadata
+
+Every full page has a specific title, description, canonical URL, Open Graph metadata, large-image Twitter card metadata, theme color, and SVG favicon. The shared 1200×630 preview uses the real synthetic agent workspace rather than a generic marketing image.
+
+Set `PUBLIC_BASE_URL` to the deployed HTTP(S) origin so canonical and social-image URLs are absolute:
+
+```sh
+PUBLIC_BASE_URL=https://your-service.example go run ./cmd/server
+```
+
+The server rejects origins with unsupported schemes or paths. Local development defaults to `http://localhost:$PORT`. This project intentionally does not publish a sitemap or add analytics.
+
 ## Learn the HTMX flow
 
 Start in `internal/ui/pages.templ`:

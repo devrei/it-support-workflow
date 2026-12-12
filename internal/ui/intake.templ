@@ -5,14 +5,13 @@ import (
 	"github.com/devrei/it-support-workflow/internal/support"
 )
 
-templ IntakePage(form intake.Submission, validationMessage string) {
+templ IntakePage(meta PageMeta, form intake.Submission, validationMessage string) {
 	<!doctype html>
 	<html lang="en">
 		<head>
 			<meta charset="utf-8"/>
 			<meta name="viewport" content="width=device-width, initial-scale=1"/>
-			<meta name="description" content="Submit a temporary synthetic request to the IT support workflow demo."/>
-			<title>Requester intake · IT Support Workflow</title>
+			@DocumentMeta(meta)
 			<link rel="stylesheet" href="/assets/app.css"/>
 			<script src="/assets/htmx.min.js" defer></script>
 			<script src="/assets/support-chat.js" defer></script>

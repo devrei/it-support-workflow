@@ -18,14 +18,15 @@ import (
 var staticFiles embed.FS
 
 type server struct {
-	store     *support.Store
-	intakes   *intake.Store
-	knowledge *knowledge.Index
+	store         *support.Store
+	intakes       *intake.Store
+	knowledge     *knowledge.Index
+	publicBaseURL string
 }
 
 // New builds the complete application handler from explicit domain dependencies.
-func New(store *support.Store, intakes *intake.Store, knowledgeIndex *knowledge.Index) http.Handler {
-	app := &server{store: store, intakes: intakes, knowledge: knowledgeIndex}
+func New(store *support.Store, intakes *intake.Store, knowledgeIndex *knowledge.Index, publicBaseURL string) http.Handler {
+	app := &server{store: store, intakes: intakes, knowledge: knowledgeIndex, publicBaseURL: publicBaseURL}
 	mux := http.NewServeMux()
 
 	assets, err := fs.Sub(staticFiles, "static")
@@ -57,7 +58,9 @@ func (s *server) health(w http.ResponseWriter, _ *http.Request) {
 }
 
 func (s *server) landing(w http.ResponseWriter, r *http.Request) {
-	s.render(w, r, ui.LandingPage())
+	meta := s.pageMeta("/", "Northstar Service Desk | Inspectable AI support workflow",
+		"Explore a transparent IT support workflow with deterministic routing, grounded AI tools, human approval, and complete audit history.")
+	s.render(w, r, ui.LandingPage(meta))
 }
 
 func (s *server) dashboard(w http.ResponseWriter, r *http.Request) {
@@ -72,7 +75,9 @@ func (s *server) dashboard(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "unable to load ticket queue", http.StatusInternalServerError)
 		return
 	}
-	s.render(w, r, ui.DashboardPage(tickets, tickets[0]))
+	meta := s.pageMeta("/dashboard", "Agent workspace | Northstar Service Desk",
+		"Review synthetic support tickets, SLA routing, mock system lookups, approval decisions, and audit events in the agent workspace.")
+	s.render(w, r, ui.DashboardPage(meta, tickets, tickets[0]))
 }
 
 func (s *server) intakeForm(w http.ResponseWriter, r *http.Request) {
@@ -80,11 +85,15 @@ func (s *server) intakeForm(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "unable to start demo session", http.StatusInternalServerError)
 		return
 	}
-	s.render(w, r, ui.IntakePage(intake.Submission{}, ""))
+	meta := s.pageMeta("/intake", "Request support | Northstar Service Desk",
+		"Submit a temporary synthetic request and see deterministic ticket type, priority, support tier, queue, and SLA routing.")
+	s.render(w, r, ui.IntakePage(meta, intake.Submission{}, ""))
 }
 
 func (s *server) howItWorks(w http.ResponseWriter, r *http.Request) {
-	s.render(w, r, ui.HowPage())
+	meta := s.pageMeta("/how-it-works", "How Northstar works | AI support architecture",
+		"See how retrieval, bounded tools, deterministic policy, human approval, and audit history work together without touching real systems.")
+	s.render(w, r, ui.HowPage(meta))
 }
 
 func (s *server) knowledgeBase(w http.ResponseWriter, r *http.Request) {
@@ -97,7 +106,9 @@ func (s *server) knowledgeBase(w http.ResponseWriter, r *http.Request) {
 	if len(articles) > 0 {
 		selected = articles[0]
 	}
-	s.render(w, r, ui.KnowledgePage(articles, selected, query))
+	meta := s.pageMeta("/knowledge", "Support knowledge | Northstar Service Desk",
+		"Browse the approved synthetic support articles available to people and the AI retrieval tool, with stable source and citation metadata.")
+	s.render(w, r, ui.KnowledgePage(meta, articles, selected, query))
 }
 
 func (s *server) knowledgeArticle(w http.ResponseWriter, r *http.Request) {
@@ -106,7 +117,14 @@ func (s *server) knowledgeArticle(w http.ResponseWriter, r *http.Request) {
 		http.NotFound(w, r)
 		return
 	}
-	s.render(w, r, ui.KnowledgePage(s.knowledge.Articles(), selected, ""))
+	meta := s.pageMeta("/knowledge/"+selected.ID, selected.Title+" | Northstar knowledge",
+		"Read approved synthetic guidance for "+selected.Service+" and inspect the exact passage eligible for AI retrieval and citation.")
+	s.render(w, r, ui.KnowledgePage(meta, s.knowledge.Articles(), selected, ""))
+}
+
+func (s *server) pageMeta(path string, title string, description string) ui.PageMeta {
+	return ui.NewPageMeta(s.publicBaseURL, path, title, description,
+		"Northstar Service Desk agent workspace showing a support queue, selected ticket, proposed action, and audit history.")
 }
 
 func (s *server) visibleTickets(r *http.Request, sessionID string) ([]support.Ticket, error) {

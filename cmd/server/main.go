@@ -2,11 +2,14 @@ package main
 
 import (
 	"context"
+	"fmt"
 	"log/slog"
 	"net/http"
+	"net/url"
 	"os"
 	"os/signal"
 	"path/filepath"
+	"strings"
 	"syscall"
 	"time"
 
@@ -39,9 +42,14 @@ func main() {
 		slog.Error("load support knowledge", "error", err)
 		os.Exit(1)
 	}
+	publicBaseURL, err := deploymentURL(port)
+	if err != nil {
+		slog.Error("configure public base URL", "error", err)
+		os.Exit(1)
+	}
 	server := &http.Server{
 		Addr:              ":" + port,
-		Handler:           httpapp.New(store, intakeStore, knowledgeIndex),
+		Handler:           httpapp.New(store, intakeStore, knowledgeIndex, publicBaseURL),
 		ReadHeaderTimeout: 5 * time.Second,
 		ReadTimeout:       10 * time.Second,
 		WriteTimeout:      15 * time.Second,
@@ -65,4 +73,16 @@ func main() {
 		slog.Error("server stopped unexpectedly", "error", err)
 		os.Exit(1)
 	}
+}
+
+func deploymentURL(port string) (string, error) {
+	value := strings.TrimRight(os.Getenv("PUBLIC_BASE_URL"), "/")
+	if value == "" {
+		return "http://localhost:" + port, nil
+	}
+	parsed, err := url.Parse(value)
+	if err != nil || (parsed.Scheme != "http" && parsed.Scheme != "https") || parsed.Host == "" || (parsed.Path != "" && parsed.Path != "/") {
+		return "", fmt.Errorf("PUBLIC_BASE_URL must be an HTTP(S) origin without a path")
+	}
+	return value, nil
 }

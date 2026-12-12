@@ -71,14 +71,13 @@ func countNewIntake(tickets []support.Ticket) int {
 
 // DashboardPage is a full-height, three-pane tool: queue, ticket, details.
 // Panes scroll on their own so the page itself never scrolls.
-templ DashboardPage(tickets []support.Ticket, selected support.Ticket) {
+templ DashboardPage(meta PageMeta, tickets []support.Ticket, selected support.Ticket) {
 	<!doctype html>
 	<html lang="en">
 		<head>
 			<meta charset="utf-8"/>
 			<meta name="viewport" content="width=device-width, initial-scale=1"/>
-			<meta name="description" content="A synthetic, human-in-the-loop IT support workflow demo."/>
-			<title>Agent workspace · IT Support Workflow</title>
+			@DocumentMeta(meta)
 			<link rel="stylesheet" href="/assets/app.css"/>
 			<script src="/assets/htmx.min.js" defer></script>
 			<script src="/assets/support-chat.js" defer></script>

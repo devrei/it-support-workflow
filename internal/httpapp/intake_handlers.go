@@ -36,7 +36,9 @@ func (s *server) createIntake(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		w.WriteHeader(http.StatusBadRequest)
-		s.render(w, r, ui.IntakePage(submission, message))
+		meta := s.pageMeta("/intake", "Request support | Northstar Service Desk",
+			"Submit a temporary synthetic request and see deterministic ticket type, priority, support tier, queue, and SLA routing.")
+		s.render(w, r, ui.IntakePage(meta, submission, message))
 		return
 	}
 	submission.ID, err = demoTicketID()

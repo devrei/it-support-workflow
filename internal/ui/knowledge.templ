@@ -6,14 +6,13 @@ func articleURL(id string) templ.SafeURL {
 	return templ.URL("/knowledge/" + id)
 }
 
-templ HowPage() {
+templ HowPage(meta PageMeta) {
 	<!doctype html>
 	<html lang="en">
 		<head>
 			<meta charset="utf-8"/>
 			<meta name="viewport" content="width=device-width, initial-scale=1"/>
-			<meta name="description" content="Architecture, AI boundaries, tools, and safety decisions behind the IT support workflow."/>
-			<title>How it works · IT Support Workflow</title>
+			@DocumentMeta(meta)
 			<link rel="stylesheet" href="/assets/app.css"/>
 		</head>
 		<body>
@@ -25,14 +24,13 @@ templ HowPage() {
 	</html>
 }
 
-templ KnowledgePage(articles []knowledge.Article, selected knowledge.Article, query string) {
+templ KnowledgePage(meta PageMeta, articles []knowledge.Article, selected knowledge.Article, query string) {
 	<!doctype html>
 	<html lang="en">
 		<head>
 			<meta charset="utf-8"/>
 			<meta name="viewport" content="width=device-width, initial-scale=1"/>
-			<meta name="description" content="Browse the approved synthetic support guidance available to the IT support assistant."/>
-			<title>Knowledge base · IT Support Workflow</title>
+			@DocumentMeta(meta)
 			<link rel="stylesheet" href="/assets/app.css"/>
 		</head>
 		<body>

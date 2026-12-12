@@ -92,7 +92,9 @@ func (s *server) renderTicket(w http.ResponseWriter, r *http.Request, id string)
 		s.render(w, r, ui.AppShell(tickets, ticket))
 		return
 	}
-	s.render(w, r, ui.DashboardPage(tickets, ticket))
+	meta := s.pageMeta("/dashboard/tickets/"+ticket.ID, ticket.Title+" | Northstar Service Desk",
+		"Review the synthetic "+ticket.TicketType+" assigned to "+ticket.RoutingQueue+", including mock system state, proposed action, and audit history.")
+	s.render(w, r, ui.DashboardPage(meta, tickets, ticket))
 }
 
 func (s *server) writeStoreError(w http.ResponseWriter, err error) {

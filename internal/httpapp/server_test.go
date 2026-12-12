@@ -74,6 +74,40 @@ func TestLandingAndAgentWorkspaceAreSeparateScreens(t *testing.T) {
 	}
 }
 
+func TestFullPagesExposeAbsoluteSharingMetadata(t *testing.T) {
+	handler := newTestHandler(t)
+	tests := []struct {
+		path      string
+		canonical string
+		title     string
+	}{
+		{"/", "https://support.example.test/", "Inspectable AI support workflow"},
+		{"/dashboard", "https://support.example.test/dashboard", "Agent workspace"},
+		{"/intake", "https://support.example.test/intake", "Request support"},
+		{"/knowledge/kb-vpn", "https://support.example.test/knowledge/kb-vpn", "Diagnose a VPN connection failure"},
+		{"/how-it-works", "https://support.example.test/how-it-works", "How Northstar works"},
+	}
+	for _, test := range tests {
+		t.Run(test.path, func(t *testing.T) {
+			response := httptest.NewRecorder()
+			handler.ServeHTTP(response, httptest.NewRequest(http.MethodGet, test.path, nil))
+			body := response.Body.String()
+			for _, want := range []string{
+				`<link rel="canonical" href="` + test.canonical + `">`,
+				`<meta property="og:url" content="` + test.canonical + `">`,
+				`<meta property="og:image" content="https://support.example.test/assets/social-preview.webp">`,
+				`<meta name="twitter:card" content="summary_large_image">`,
+				`<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">`,
+				test.title,
+			} {
+				if !strings.Contains(body, want) {
+					t.Fatalf("%s did not contain %q", test.path, want)
+				}
+			}
+		})
+	}
+}
+
 func TestKnowledgeArticlesAreBrowsableAndSearchable(t *testing.T) {
 	handler := newTestHandler(t)
 
@@ -181,5 +215,5 @@ func newTestHandler(t *testing.T) http.Handler {
 	if err != nil {
 		t.Fatalf("knowledge.NewIndex() error = %v", err)
 	}
-	return New(support.NewStore(time.Now), intakes, knowledgeIndex)
+	return New(support.NewStore(time.Now), intakes, knowledgeIndex, "https://support.example.test")
 }

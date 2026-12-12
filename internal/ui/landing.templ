@@ -1,13 +1,12 @@
 package ui
 
-templ LandingPage() {
+templ LandingPage(meta PageMeta) {
 	<!doctype html>
 	<html lang="en">
 		<head>
 			<meta charset="utf-8"/>
 			<meta name="viewport" content="width=device-width, initial-scale=1"/>
-			<meta name="description" content="A transparent, human-in-the-loop IT support workflow built with Go, templ, HTMX, SQLite, retrieval, and bounded AI tools."/>
-			<title>Northstar Service Desk · AI support workflow</title>
+			@DocumentMeta(meta)
 			<link rel="stylesheet" href="/assets/app.css"/>
 		</head>
 		<body>
