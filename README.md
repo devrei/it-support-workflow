@@ -1,0 +1,100 @@
+# IT Support Workflow
+
+A portfolio demo of a human-in-the-loop IT support assistant. The application will classify incoming requests, inspect simulated account and device state, propose permitted actions, require approval for sensitive changes, and record a complete audit trail.
+
+This project uses simulated systems and synthetic scenarios. It is a demonstration of workflow design, permissions, failure handling, and operational transparency—not a claim of enterprise production deployment.
+
+## Current vertical slice
+
+The first working slice uses Go, templ, and HTMX to demonstrate progressive enhancement:
+
+- select a ticket with `hx-get`;
+- replace the application shell with `hx-target` and `hx-swap`;
+- approve or reset a scenario with `hx-post`;
+- submit a temporary requester intake backed by SQLite;
+- derive ticket type, priority, Tier 1/2 support level, queue, and response target from impact and urgency;
+- ask a browser-only AI assistant to retrieve approved support guidance and inspect mock ticket state;
+- see that intake appear only in the same browser session's agent queue;
+- retain ordinary links and forms when HTMX is unavailable;
+- keep workflow state, permission decisions, and audit events on the Go server.
+
+Three seed tickets cover an MFA reset, an approved software installation, and a restricted payroll-access request. Requester submissions expire after 24 hours, are capped globally, and disappear whenever Render's ephemeral free service restarts.
+
+## Intake routing
+
+Requesters choose a service area, the kind of help they need, who is affected, and whether work can continue. They do not assign their own priority. A deterministic policy routes the submission as an incident, service request, access request, or security event; assigns Tier 1 or Tier 2; selects a specialist queue; and calculates the initial response target. The rules live in `internal/intake/routing.go` and are covered by table-driven tests.
+
+## AI support assistant
+
+The optional chat drawer runs the model conversation in the browser. It supports Ollama on the visitor's computer or a visitor-supplied Anthropic, OpenAI, or OpenRouter key. Credentials remain in page memory, are sent directly to the selected provider, and clear on refresh; the Go application never receives them.
+
+The model has three bounded, read-only tools:
+
+- `search_knowledge` retrieves up to three cited passages from the approved Markdown support corpus;
+- `lookup_account` reads synthetic account state for a ticket visible to the current demo session;
+- `lookup_device` reads synthetic device state under the same boundary.
+
+The assistant cannot execute changes. Go validates tool names and arguments, scopes mutable tickets by the opaque session cookie, and returns structured JSON. Deterministic routing, permissions, approval, and audit history remain application responsibilities. Open the dedicated **How it works** screen for the recruiter-facing version of this architecture; the agent dashboard remains an operational product surface.
+
+The compiled article corpus is also human-browsable at `/knowledge`. Each approved article has a stable `/knowledge/{article-id}` route, visible source metadata, and server-side search using the same retrieval index available to the assistant.
+
+## Run locally
+
+Requirements: Go 1.26 or newer. The project pins templ as a Go tool and vendors HTMX 2.0.11, so Node and a JavaScript package manager are not required.
+
+```sh
+go generate ./...
+go test ./...
+go run ./cmd/server
+```
+
+Open the landing page at [http://localhost:8080](http://localhost:8080), then enter the agent workspace at [http://localhost:8080/dashboard](http://localhost:8080/dashboard).
+
+Use **Requester intake** in the header to submit fictional data, then open the resulting ticket in **Agent dashboard**. Local SQLite state is written to `data/demo.db` and is ignored by Git.
+
+## Learn the HTMX flow
+
+Start in `internal/ui/pages.templ`:
+
+1. A ticket link uses `hx-get="/dashboard/tickets/…"`.
+2. `hx-target="#app-shell"` chooses the element to update.
+3. `hx-swap="outerHTML"` replaces that complete element with the server response.
+4. `hx-push-url="true"` keeps browser history and refreshes useful.
+5. Approval and reset forms use `hx-post` with the same target and swap.
+
+Then read `internal/httpapp/server.go`. It checks the `HX-Request` header and returns an HTML fragment for HTMX or a full document/redirect for an ordinary browser request.
+
+## Code boundaries
+
+The repository keeps framework wiring separate from domain decisions:
+
+- `internal/httpapp/server.go` composes routes and dependencies; focused handler, session, validation, and tool files own their respective HTTP concerns.
+- `internal/intake/routing.go` contains policy rules, while `store.go` owns persistence and `migration.go` owns schema evolution.
+- `internal/knowledge` is independent of HTTP and is shared by the browser-facing knowledge base and AI retrieval tool.
+- `internal/ui` separates dashboard, requester intake, knowledge, shared layout, and chat templ components. Generated `*_templ.go` files are never edited by hand.
+- `internal/support` owns ticket behavior and audit events without importing HTTP, SQLite, templ, or model-provider code.
+
+Comments document trust boundaries, migration compatibility, routing ownership, and non-obvious workflow intent. Straightforward rendering and data plumbing are left self-explanatory.
+
+## Project layout
+
+```text
+artifact/
+  kaggle/          Original Kaggle download; local and ignored by Git
+data/
+  derived/         Reproducible transformations of the source dataset
+  synthetic/       Curated request and workflow scenarios
+docs/
+  PLAN.md          Scope and proposed architecture
+cmd/server/        Executable entry point
+internal/support/  Typed workflow state and domain behavior
+internal/intake/   Temporary SQLite intake repository and migration
+internal/knowledge/ Embedded Markdown articles and deterministic retrieval
+internal/httpapp/  HTTP routes and embedded browser assets
+internal/ui/       templ components and generated Go render code
+```
+
+Start by placing the Kaggle ZIP or CSV in `artifact/kaggle/`. Keep the original file unchanged. Transformation code will later produce sanitized, reproducible fixtures under `data/derived/`.
+
+Dataset source: [Technical Support Dataset by Suvradeep](https://www.kaggle.com/datasets/suvroo/technical-support-dataset), version 2, labeled MIT on Kaggle.
+
