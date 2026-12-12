@@ -86,6 +86,7 @@ func TestFullPagesExposeAbsoluteSharingMetadata(t *testing.T) {
 		{"/intake", "https://support.example.test/intake", "Request support"},
 		{"/knowledge/kb-vpn", "https://support.example.test/knowledge/kb-vpn", "Diagnose a VPN connection failure"},
 		{"/how-it-works", "https://support.example.test/how-it-works", "How Northstar works"},
+		{"/technology", "https://support.example.test/technology", "Technology"},
 	}
 	for _, test := range tests {
 		t.Run(test.path, func(t *testing.T) {

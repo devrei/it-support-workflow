@@ -39,6 +39,7 @@ func New(store *support.Store, intakes *intake.Store, knowledgeIndex *knowledge.
 	mux.HandleFunc("GET /dashboard", app.dashboard)
 	mux.HandleFunc("GET /intake", app.intakeForm)
 	mux.HandleFunc("GET /how-it-works", app.howItWorks)
+	mux.HandleFunc("GET /technology", app.technology)
 	mux.HandleFunc("GET /knowledge", app.knowledgeBase)
 	mux.HandleFunc("GET /knowledge/{id}", app.knowledgeArticle)
 	mux.HandleFunc("POST /intake", app.createIntake)
@@ -94,6 +95,12 @@ func (s *server) howItWorks(w http.ResponseWriter, r *http.Request) {
 	meta := s.pageMeta("/how-it-works", "How Northstar works | AI support architecture",
 		"See how retrieval, bounded tools, deterministic policy, human approval, and audit history work together without touching real systems.")
 	s.render(w, r, ui.HowPage(meta))
+}
+
+func (s *server) technology(w http.ResponseWriter, r *http.Request) {
+	meta := s.pageMeta("/technology", "Technology | Northstar Service Desk",
+		"Review the Go, templ, HTMX, SQLite, browser AI, testing, and deployment decisions behind the Northstar support workflow.")
+	s.render(w, r, ui.TechnologyPage(meta))
 }
 
 func (s *server) knowledgeBase(w http.ResponseWriter, r *http.Request) {

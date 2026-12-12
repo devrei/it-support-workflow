@@ -12,6 +12,7 @@ templ SiteHeader(active string) {
 			<a href="/intake" class={ templ.KV("is-active", active == "requester") }>Requester intake</a>
 			<a href="/knowledge" class={ templ.KV("is-active", active == "knowledge") }>Knowledge base</a>
 			<a href="/how-it-works" class={ templ.KV("is-active", active == "how") }>How it works</a>
+			<a href="/technology" class={ templ.KV("is-active", active == "technology") }>Technology</a>
 		</nav>
 		<div class="header-actions">
 			<div class="demo-state"><span></span> Systems operational</div>
@@ -32,6 +33,7 @@ templ SiteFooter() {
 			<a href="/intake">Requester intake</a>
 			<a href="/knowledge">Knowledge base</a>
 			<a href="/how-it-works">How it works</a>
+			<a href="/technology">Technology</a>
 		</nav>
 		<p>All people, systems, requests, and actions in this demo are synthetic.</p>
 	</footer>

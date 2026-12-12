@@ -34,7 +34,7 @@ The model has three bounded, read-only tools:
 - `lookup_account` reads synthetic account state for a ticket visible to the current demo session;
 - `lookup_device` reads synthetic device state under the same boundary.
 
-The assistant cannot execute changes. Go validates tool names and arguments, scopes mutable tickets by the opaque session cookie, and returns structured JSON. Deterministic routing, permissions, approval, and audit history remain application responsibilities. Open the dedicated **How it works** screen for the recruiter-facing version of this architecture; the agent dashboard remains an operational product surface.
+The assistant cannot execute changes. Go validates tool names and arguments, scopes mutable tickets by the opaque session cookie, and returns structured JSON. Deterministic routing, permissions, approval, and audit history remain application responsibilities. Open **How it works** for the AI workflow and **Technology** for the implementation stack; the agent dashboard remains an operational product surface.
 
 The compiled article corpus is also human-browsable at `/knowledge`. Each approved article has a stable `/knowledge/{article-id}` route, visible source metadata, and server-side search using the same retrieval index available to the assistant.
 

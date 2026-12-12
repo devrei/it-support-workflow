@@ -279,6 +279,36 @@ footer a { color: var(--ink); font-weight: 750; text-underline-offset: 4px; }
 .confirmation > p:not(.eyebrow) { max-width: 460px; margin: 14px auto 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
 .confirmation a { margin-top: 25px; display: inline-flex; align-items: center; gap: 16px; color: var(--green); font-size: 12px; font-weight: 850; text-underline-offset: 4px; }
 
+/* Recruiter-facing implementation notes use the product visual language while
+   keeping technical ownership and runtime boundaries easy to scan. */
+.technology-main { padding-top: 72px; }
+.technology-hero { max-width: 900px; }
+.technology-hero h1 { margin-top: 13px; font-family: var(--font-display); font-size: clamp(48px, 6vw, 76px); font-weight: 600; line-height: .98; letter-spacing: -.05em; }
+.technology-hero > p:last-child { max-width: 700px; margin-top: 24px; color: var(--muted); font-size: 15px; line-height: 1.7; }
+.stack-section, .runtime-section, .engineering-section { margin-top: 105px; }
+.stack-grid { margin-top: 38px; display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); border-radius: 15px; overflow: hidden; background: var(--surface); }
+.stack-grid article { min-height: 290px; padding: 25px; display: flex; flex-direction: column; border-right: 1px solid var(--line); }
+.stack-grid article:last-child { border-right: 0; }
+.stack-grid article > span { color: var(--muted); font-size: 9px; font-weight: 800; letter-spacing: .1em; }
+.stack-grid code { width: max-content; margin-top: 32px; padding: 6px 8px; border-radius: 6px; color: var(--green); background: var(--green-soft); font-size: 11px; font-weight: 750; }
+.stack-grid h3 { margin-top: auto; padding-top: 35px; font-family: var(--font-display); font-size: 22px; font-weight: 600; }
+.stack-grid p { margin-top: 10px; color: var(--muted); font-size: 11px; line-height: 1.6; }
+.runtime-flow { margin-top: 38px; display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: stretch; }
+.runtime-flow article { min-width: 0; padding: 27px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+.runtime-flow article > span { color: var(--green); font-size: 9px; font-weight: 850; letter-spacing: .1em; text-transform: uppercase; }
+.runtime-flow h3 { margin-top: 9px; font-family: var(--font-display); font-size: 23px; font-weight: 600; line-height: 1.1; }
+.runtime-flow ul { margin-top: 22px; padding-left: 17px; color: var(--muted); font-size: 11px; line-height: 1.7; }
+.runtime-arrow { width: 45px; display: grid; place-items: center; color: var(--muted); font-size: 18px; }
+.engineering-section { padding: 48px; border-radius: 18px; background: var(--surface-soft); }
+.engineering-section > div:first-child { max-width: 720px; }
+.engineering-section h2 { margin-top: 9px; font-family: var(--font-display); font-size: clamp(34px, 4vw, 52px); font-weight: 600; line-height: 1.04; letter-spacing: -.04em; }
+.engineering-grid { margin-top: 38px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+.engineering-grid article { padding-top: 18px; border-top: 2px solid var(--line); }
+.engineering-grid h3 { font-size: 13px; }
+.engineering-grid p { margin-top: 9px; color: var(--muted); font-size: 11px; line-height: 1.65; }
+.technology-actions { margin-top: 38px; display: flex; flex-wrap: wrap; gap: 12px; }
+.technology-actions a { min-height: 45px; padding: 0 17px; display: inline-flex; align-items: center; gap: 24px; border-radius: 9px; font-size: 11px; font-weight: 850; text-decoration: none; }
+
 .htmx-request .app-shell, .htmx-request.app-shell { opacity: .62; }
 .app-shell { transition: opacity 120ms ease; }
 
@@ -293,6 +323,11 @@ footer a { color: var(--ink); font-weight: 750; text-underline-offset: 4px; }
   .knowledge-header form { width: 100%; }
   .knowledge-browser { grid-template-columns: 270px 1fr; }
   .knowledge-browser > article { padding: 34px 30px; }
+  .stack-grid { grid-template-columns: repeat(2, 1fr); }
+  .stack-grid article:nth-child(2) { border-right: 0; }
+  .stack-grid article:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+  .runtime-flow { grid-template-columns: 1fr; }
+  .runtime-arrow { width: auto; height: 40px; transform: rotate(90deg); }
 }
 
 @media (max-width: 620px) {
@@ -304,8 +339,8 @@ footer a { color: var(--ink); font-weight: 750; text-underline-offset: 4px; }
   .brand strong { display: grid; }
   .brand strong small { display: none; }
   .site-header { gap: 10px; }
-  .site-header nav { width: 100%; min-height: 40px; order: 3; justify-content: stretch; gap: 0; border-top: 1px solid var(--line); }
-  .site-header nav a { min-width: 0; padding: 0 3px; flex: 1; justify-content: center; font-size: 8px; text-align: center; }
+  .site-header nav { width: 100%; min-height: 40px; order: 3; justify-content: flex-start; gap: 0; overflow-x: auto; border-top: 1px solid var(--line); }
+  .site-header nav a { min-width: 76px; padding: 0 6px; flex: 0 0 auto; justify-content: center; font-size: 8px; text-align: center; }
   .demo-state { display: none; }
   .intro h1 { font-size: 43px; }
   .landing-main { padding-top: 52px; }
@@ -334,6 +369,16 @@ footer a { color: var(--ink); font-weight: 750; text-underline-offset: 4px; }
   .knowledge-browser aside nav { grid-template-columns: repeat(5, minmax(210px, 1fr)); overflow-x: auto; padding-bottom: 5px; }
   .knowledge-browser > article { padding: 30px 20px; }
   .article-source { grid-template-columns: 1fr; }
+  .technology-main { padding-top: 52px; }
+  .technology-hero h1 { font-size: 46px; }
+  .stack-section, .runtime-section, .engineering-section { margin-top: 75px; }
+  .stack-grid { grid-template-columns: 1fr; }
+  .stack-grid article { min-height: 245px; border-right: 0; border-bottom: 1px solid var(--line); }
+  .stack-grid article:last-child { border-bottom: 0; }
+  .engineering-section { padding: 30px 20px; }
+  .engineering-grid { grid-template-columns: 1fr; gap: 22px; }
+  .technology-actions { align-items: stretch; flex-direction: column; }
+  .technology-actions a { justify-content: space-between; }
   .chat-launcher { right: 14px; bottom: 14px; width: 46px; padding: 0; justify-content: center; overflow: hidden; white-space: nowrap; color: transparent; }
   .chat-launcher span { color: #7fd0ae; font-size: 16px; }
   .chat-dialog { width: 100%; height: 100dvh; margin: 0; border: 0; border-radius: 0; }
