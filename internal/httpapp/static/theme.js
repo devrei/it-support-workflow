@@ -20,7 +20,7 @@
 
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) {
-      meta.content = theme === "dark" ? "#101713" : "#f3f5f2";
+      meta.content = theme === "dark" ? "#0f1217" : "#f3f5f2";
     }
 
     document.querySelectorAll("[data-theme-toggle]").forEach(function (button) {
