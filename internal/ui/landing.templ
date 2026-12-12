@@ -43,10 +43,20 @@ templ LandingPage() {
 						<p>Each screen has a job: requesters describe impact, policy assigns service levels, agents review evidence, and recruiters can inspect the implementation.</p>
 					</div>
 					<div class="capability-grid">
-						<a href="/intake"><span>01</span><strong>Structured intake</strong><p>Turn service, impact, and urgency into a defensible ticket type, queue, tier, priority, and SLA.</p><b>Submit a request →</b></a>
-						<a href="/knowledge"><span>02</span><strong>Grounded assistance</strong><p>Browse the same version-controlled support passages available to the model through retrieval.</p><b>Browse knowledge →</b></a>
-						<a href="/dashboard"><span>03</span><strong>Human control</strong><p>Inspect mock lookups, permissions, proposed actions, approval requirements, and audit events.</p><b>Enter the workspace →</b></a>
+						<a href="/intake">
+							<img src="/assets/images/intake-routing.webp" width="1200" height="800" loading="lazy" decoding="async" alt="A request form passing through classification and routing stages into an assigned support ticket."/>
+							<div><span>01</span><strong>Structured intake</strong><p>Turn service, impact, and urgency into a defensible ticket type, queue, tier, priority, and SLA.</p><b>Submit a request →</b></div>
+						</a>
+						<a href="/knowledge">
+							<img src="/assets/images/knowledge-retrieval.webp" width="1200" height="800" loading="lazy" decoding="async" alt="A magnifying glass selecting a cited passage from an approved library of support articles."/>
+							<div><span>02</span><strong>Grounded assistance</strong><p>Browse the same version-controlled support passages available to the model through retrieval.</p><b>Browse knowledge →</b></div>
+						</a>
+						<a href="/dashboard">
+							<img src="/assets/images/human-approval.webp" width="1200" height="800" loading="lazy" decoding="async" alt="A protected system action paused at an approval gate before continuing into an audit trail."/>
+							<div><span>03</span><strong>Human control</strong><p>Inspect mock lookups, permissions, proposed actions, approval requirements, and audit events.</p><b>Enter the workspace →</b></div>
+						</a>
 					</div>
+					<p class="asset-disclosure">AI-generated illustrations for this synthetic workflow demonstration.</p>
 				</section>
 			</main>
 			@SiteFooter()

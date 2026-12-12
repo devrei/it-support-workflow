@@ -38,6 +38,8 @@ The assistant cannot execute changes. Go validates tool names and arguments, sco
 
 The compiled article corpus is also human-browsable at `/knowledge`. Each approved article has a stable `/knowledge/{article-id}` route, visible source metadata, and server-side search using the same retrieval index available to the assistant.
 
+The landing-page capability illustrations are AI-generated project assets. They depict the actual workflow concepts—intake routing, cited retrieval, and approval-gated action—and contain no real people, systems, or interface data.
+
 ## Run locally
 
 Requirements: Go 1.26 or newer. The project pins templ as a Go tool and vendors HTMX 2.0.11, so Node and a JavaScript package manager are not required.

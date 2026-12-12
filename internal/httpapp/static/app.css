@@ -68,12 +68,15 @@ main { width: min(1240px, calc(100% - 48px)); margin: 0 auto; padding: 70px 0 10
 .landing-proof span { color: var(--muted); font-size: 9px; font-weight: 750; text-transform: uppercase; }
 .landing-capabilities { margin-top: 105px; }
 .capability-grid { margin-top: 38px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
-.capability-grid a { min-height: 285px; padding: 25px; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); text-decoration: none; transition: border-color 140ms ease, transform 140ms ease; }
+.capability-grid a { min-width: 0; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); text-decoration: none; transition: border-color 140ms ease, transform 140ms ease; }
 .capability-grid a:hover { border-color: #a9b8b0; transform: translateY(-3px); }
+.capability-grid img { width: 100%; height: auto; aspect-ratio: 3 / 2; display: block; object-fit: cover; border-bottom: 1px solid var(--line); background: var(--surface-soft); }
+.capability-grid a > div { min-height: 245px; padding: 23px 25px 25px; display: flex; flex: 1; flex-direction: column; }
 .capability-grid span { color: var(--green); font-size: 9px; font-weight: 850; letter-spacing: .1em; }
-.capability-grid strong { margin-top: auto; padding-top: 50px; font-family: var(--font-display); font-size: 25px; font-weight: 600; }
+.capability-grid strong { padding-top: 31px; font-family: var(--font-display); font-size: 25px; font-weight: 600; }
 .capability-grid p { margin-top: 11px; color: var(--muted); font-size: 11px; line-height: 1.6; }
-.capability-grid b { margin-top: 22px; color: var(--green); font-size: 9px; }
+.capability-grid b { margin-top: auto; padding-top: 22px; color: var(--green); font-size: 9px; }
+.asset-disclosure { margin-top: 13px; color: var(--muted); font-size: 9px; text-align: right; }
 .intro { display: grid; grid-template-columns: 1.2fr .8fr; gap: 80px; align-items: end; margin-bottom: 52px; }
 .breadcrumb { color: var(--muted); font-size: 10px; font-weight: 750; }
 .breadcrumb span { margin: 0 6px; color: #a6afa9; }
@@ -225,7 +228,7 @@ footer a { color: var(--ink); font-weight: 750; text-underline-offset: 4px; }
 
 @media (max-width: 860px) {
   .capability-grid { grid-template-columns: 1fr; }
-  .capability-grid a { min-height: 220px; }
+  .capability-grid a > div { min-height: 220px; }
   .intro { grid-template-columns: 1fr; gap: 20px; }
   .architecture-flow { grid-template-columns: repeat(2, 1fr); }
   .architecture-flow li:nth-child(2) { border-right: 0; }
