@@ -36,8 +36,8 @@ templ SupportChat() {
 						<option value="openai">OpenAI</option>
 						<option value="openrouter">OpenRouter</option>
 					</select></label>
-					<label><span>Model</span><input id="chat-model" value="gpt-oss:20b" autocomplete="off"/></label>
-					<label id="chat-key-field" hidden><span>API key</span><input id="chat-key" type="password" autocomplete="off" spellcheck="false"/></label>
+					<label><span>Model</span><input id="chat-model" value="gpt-oss:20b" maxlength="128" autocomplete="off"/></label>
+					<label id="chat-key-field" hidden><span>API key</span><input id="chat-key" type="password" maxlength="256" autocomplete="off" spellcheck="false"/></label>
 				</div>
 				<p>Ollama must allow this site's origin. Provider credentials remain only in memory and clear on refresh.</p>
 			</details>

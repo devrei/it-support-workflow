@@ -105,6 +105,10 @@ func (s *server) technology(w http.ResponseWriter, r *http.Request) {
 
 func (s *server) knowledgeBase(w http.ResponseWriter, r *http.Request) {
 	query := strings.TrimSpace(r.URL.Query().Get("q"))
+	if len(query) > 120 {
+		http.Error(w, "search query must be at most 120 characters", http.StatusBadRequest)
+		return
+	}
 	articles := s.knowledge.Articles()
 	if query != "" {
 		articles = s.knowledge.Search(query, 20)

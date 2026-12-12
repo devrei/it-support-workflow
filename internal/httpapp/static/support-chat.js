@@ -15,6 +15,9 @@
   const status = document.querySelector("#chat-status");
   const submit = form.querySelector("button[type='submit']");
   const history = [];
+  const MAX_QUESTION_LENGTH = 600;
+  const MAX_MODEL_LENGTH = 128;
+  const MAX_KEY_LENGTH = 256;
 
   // Provider credentials never enter a request to this application. They are
   // read only when the browser calls the selected model endpoint directly.
@@ -90,6 +93,18 @@
     const key = keyInput.value.trim();
     if (!question || !model) {
       setStatus("Enter both a message and a model name.", true);
+      return;
+    }
+    if (question.length > MAX_QUESTION_LENGTH) {
+      setStatus(`Messages can be at most ${MAX_QUESTION_LENGTH} characters.`, true);
+      return;
+    }
+    if (model.length > MAX_MODEL_LENGTH) {
+      setStatus(`Model names can be at most ${MAX_MODEL_LENGTH} characters.`, true);
+      return;
+    }
+    if (key.length > MAX_KEY_LENGTH) {
+      setStatus(`API keys can be at most ${MAX_KEY_LENGTH} characters.`, true);
       return;
     }
     if (providers[provider].key && !key) {

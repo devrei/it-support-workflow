@@ -74,6 +74,32 @@ func TestLandingAndAgentWorkspaceAreSeparateScreens(t *testing.T) {
 	}
 }
 
+func TestBrowserAIFieldsHaveLengthLimits(t *testing.T) {
+	handler := newTestHandler(t)
+	response := httptest.NewRecorder()
+	handler.ServeHTTP(response, httptest.NewRequest(http.MethodGet, "/dashboard", nil))
+	body := response.Body.String()
+	for _, want := range []string{
+		`id="chat-question" maxlength="600"`,
+		`id="chat-model" value="gpt-oss:20b" maxlength="128"`,
+		`id="chat-key" type="password" maxlength="256"`,
+	} {
+		if !strings.Contains(body, want) {
+			t.Fatalf("dashboard did not contain %q", want)
+		}
+	}
+}
+
+func TestKnowledgeSearchRejectsOversizedQuery(t *testing.T) {
+	handler := newTestHandler(t)
+	response := httptest.NewRecorder()
+	request := httptest.NewRequest(http.MethodGet, "/knowledge?q="+strings.Repeat("x", 121), nil)
+	handler.ServeHTTP(response, request)
+	if response.Code != http.StatusBadRequest {
+		t.Fatalf("status = %d, want %d", response.Code, http.StatusBadRequest)
+	}
+}
+
 func TestFullPagesExposeAbsoluteSharingMetadata(t *testing.T) {
 	handler := newTestHandler(t)
 	tests := []struct {
