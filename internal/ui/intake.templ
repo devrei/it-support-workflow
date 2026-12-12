@@ -1,0 +1,118 @@
+package ui
+
+import (
+	"github.com/devrei/it-support-workflow/internal/intake"
+	"github.com/devrei/it-support-workflow/internal/support"
+)
+
+templ IntakePage(form intake.Submission, validationMessage string) {
+	<!doctype html>
+	<html lang="en">
+		<head>
+			<meta charset="utf-8"/>
+			<meta name="viewport" content="width=device-width, initial-scale=1"/>
+			<meta name="description" content="Submit a temporary synthetic request to the IT support workflow demo."/>
+			<title>Requester intake · IT Support Workflow</title>
+			<link rel="stylesheet" href="/assets/app.css"/>
+			<script src="/assets/htmx.min.js" defer></script>
+			<script src="/assets/support-chat.js" defer></script>
+		</head>
+		<body>
+			<a class="skip-link" href="#intake-panel">Skip to intake form</a>
+			@SiteHeader("requester")
+			<main class="intake-main">
+				<section class="intake-intro" aria-labelledby="intake-title">
+					<p class="eyebrow">Requester perspective</p>
+					<h1 id="intake-title">Send a request into the support queue.</h1>
+					<p>Use fictional information only. Describe the service and work impact; the routing policy will assign a ticket type, priority, support tier, queue, and response target.</p>
+				</section>
+				@IntakePanel(form, validationMessage)
+			</main>
+			@SiteFooter()
+			@SupportChat()
+		</body>
+	</html>
+}
+
+templ IntakePanel(form intake.Submission, validationMessage string) {
+	<section id="intake-panel" class="intake-panel" aria-labelledby="form-title">
+		<div class="form-heading">
+			<div><p class="eyebrow">New support request</p><h2 id="form-title">What can IT help with?</h2></div>
+			<span>Temporary · synthetic</span>
+		</div>
+		if validationMessage != "" {
+			<p class="form-error" role="alert">{ validationMessage }</p>
+		}
+		<form method="post" action="/intake" hx-post="/intake" hx-target="#intake-panel" hx-swap="outerHTML" hx-disabled-elt="find button">
+			<div class="form-grid">
+				<label>
+					<span>Fictional display name</span>
+					<input name="requester" value={ form.Requester } maxlength="60" required placeholder="Jordan Lee" autocomplete="off"/>
+				</label>
+				<label>
+					<span>Fictional department</span>
+					<input name="department" value={ form.Department } maxlength="60" required placeholder="Operations" autocomplete="off"/>
+				</label>
+				<label>
+					<span>Service area</span>
+					<select name="category" required>
+						<option value="" selected?={ form.Category == "" }>Choose a service</option>
+						for _, category := range intake.Categories {
+							<option value={ category } selected?={ form.Category == category }>{ category }</option>
+						}
+					</select>
+				</label>
+				<label>
+					<span>What kind of help do you need?</span>
+					<select name="request_kind" required>
+						<option value="" selected?={ form.RequestKind == "" }>Choose a request type</option>
+						for _, requestKind := range intake.RequestKinds {
+							<option value={ requestKind } selected?={ form.RequestKind == requestKind }>{ requestKind }</option>
+						}
+					</select>
+				</label>
+				<label>
+					<span>Who is affected?</span>
+					<select name="impact" required>
+						<option value="" selected?={ form.Impact == "" }>Choose the impact</option>
+						for _, impact := range intake.Impacts {
+							<option value={ impact } selected?={ form.Impact == impact }>{ impact }</option>
+						}
+					</select>
+				</label>
+				<label>
+					<span>Can work continue?</span>
+					<select name="urgency" required>
+						<option value="" selected?={ form.Urgency == "" }>Choose the urgency</option>
+						for _, urgency := range intake.Urgencies {
+							<option value={ urgency } selected?={ form.Urgency == urgency }>{ urgency }</option>
+						}
+					</select>
+				</label>
+			</div>
+			<label>
+				<span>Short summary</span>
+				<input name="title" value={ form.Title } minlength="4" maxlength="100" required placeholder="VPN stopped connecting after an update" autocomplete="off"/>
+			</label>
+			<label>
+				<span>Request details</span>
+				<textarea name="request" minlength="12" maxlength="800" required placeholder="Describe the fictional issue and what you need to continue working.">{ form.Request }</textarea>
+			</label>
+			<div class="privacy-note">
+				<strong>Do not enter real information.</strong>
+				<span>No real names, employers, email addresses, account IDs, device IDs, or confidential details.</span>
+			</div>
+			<button class="submit-request" type="submit"><span>Submit temporary request</span><small class="htmx-indicator">Saving…</small></button>
+		</form>
+	</section>
+}
+
+templ IntakeConfirmation(ticket support.Ticket) {
+	<section id="intake-panel" class="intake-panel confirmation" aria-labelledby="confirmation-title" tabindex="-1">
+		<div class="confirmation-mark" aria-hidden="true">✓</div>
+		<p class="eyebrow">Request received</p>
+		<h2 id="confirmation-title">{ ticket.ID }</h2>
+		<p>Your request was routed as <strong>{ ticket.TicketType }</strong> to <strong>{ ticket.RoutingQueue }</strong> ({ ticket.SupportLevel }). Priority: { ticket.Priority }; response target: { ticket.SLATarget }.</p>
+		<a href={ ticketURL(ticket.ID) }>Open the agent dashboard <span aria-hidden="true">→</span></a>
+	</section>
+}

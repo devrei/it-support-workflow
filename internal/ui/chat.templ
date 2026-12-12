@@ -1,0 +1,47 @@
+package ui
+
+templ SupportChat() {
+	<button id="support-chat-open" class="chat-launcher" type="button" aria-haspopup="dialog" aria-controls="support-chat">
+		<span aria-hidden="true">✦</span> Ask the support assistant
+	</button>
+	<dialog id="support-chat" class="chat-dialog" aria-labelledby="chat-title">
+		<div class="chat-shell">
+			<header class="chat-header">
+				<div><p class="eyebrow">Local or bring your own key</p><h2 id="chat-title">Support assistant</h2></div>
+				<form method="dialog"><button type="submit" aria-label="Close support assistant">×</button></form>
+			</header>
+			<p class="chat-notice"><strong>Browser-only AI.</strong> Your browser contacts the provider you choose. Keys stay in this page and are never sent to this Go server. Tool results are synthetic.</p>
+			<div class="chat-examples" aria-labelledby="chat-examples-title">
+				<p id="chat-examples-title">Try an example</p>
+				<div>
+					<button type="button" data-chat-prompt="Triage the selected ticket. Search the approved knowledge, check the mock account and device, and recommend the next step with citations.">Triage this ticket</button>
+					<button type="button" data-chat-prompt="Find the approved procedure for an MFA reset and cite the support article.">Find the MFA procedure</button>
+					<button type="button" data-chat-prompt="Check the selected ticket's mock account and device for blockers. Distinguish each tool result from your recommendation.">Check account and device</button>
+					<button type="button" data-chat-prompt="What should happen when a contractor requests payroll access? Search the approved guidance and cite it.">Review sensitive access</button>
+				</div>
+			</div>
+			<div id="chat-messages" class="chat-messages" aria-live="polite" aria-label="Conversation">
+				<div class="chat-message assistant"><span>Assistant</span><p>Ask about the selected ticket or a support procedure. I can search approved articles and inspect its mock account or device.</p></div>
+			</div>
+			<form id="chat-form" class="chat-form">
+				<label for="chat-question">Message</label>
+				<div><textarea id="chat-question" maxlength="600" required placeholder="What should I check before resetting MFA?"></textarea><button type="submit">Send</button></div>
+			</form>
+			<details class="chat-settings" open>
+				<summary>AI settings</summary>
+				<div class="chat-settings-grid">
+					<label><span>Provider</span><select id="chat-provider">
+						<option value="ollama">Ollama on this computer</option>
+						<option value="anthropic">Anthropic</option>
+						<option value="openai">OpenAI</option>
+						<option value="openrouter">OpenRouter</option>
+					</select></label>
+					<label><span>Model</span><input id="chat-model" value="gpt-oss:20b" autocomplete="off"/></label>
+					<label id="chat-key-field" hidden><span>API key</span><input id="chat-key" type="password" autocomplete="off" spellcheck="false"/></label>
+				</div>
+				<p>Ollama must allow this site's origin. Provider credentials remain only in memory and clear on refresh.</p>
+			</details>
+			<div id="chat-status" class="chat-status" role="status"></div>
+		</div>
+	</dialog>
+}

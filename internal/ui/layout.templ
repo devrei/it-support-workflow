@@ -1,0 +1,31 @@
+package ui
+
+templ SiteHeader(active string) {
+	<header class="site-header">
+		<a class="brand" href="/" aria-label="IT Support Workflow home">
+			<span aria-hidden="true">NS</span>
+			<strong>Northstar Service Desk<small>Synthetic workspace</small></strong>
+		</a>
+		<nav aria-label="Demo perspectives">
+			<a href="/" class={ templ.KV("is-active", active == "home") }>Overview</a>
+			<a href="/dashboard" class={ templ.KV("is-active", active == "agent") }>Agent dashboard</a>
+			<a href="/intake" class={ templ.KV("is-active", active == "requester") }>Requester intake</a>
+			<a href="/knowledge" class={ templ.KV("is-active", active == "knowledge") }>Knowledge base</a>
+			<a href="/how-it-works" class={ templ.KV("is-active", active == "how") }>How it works</a>
+		</nav>
+		<div class="demo-state"><span></span> Systems operational</div>
+	</header>
+}
+
+templ SiteFooter() {
+	<footer>
+		<nav aria-label="Project details">
+			<a href="/">Overview</a>
+			<a href="/dashboard">Agent dashboard</a>
+			<a href="/intake">Requester intake</a>
+			<a href="/knowledge">Knowledge base</a>
+			<a href="/how-it-works">How it works</a>
+		</nav>
+		<p>All people, systems, requests, and actions in this demo are synthetic.</p>
+	</footer>
+}

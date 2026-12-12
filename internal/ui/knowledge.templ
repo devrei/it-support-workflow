@@ -1,0 +1,100 @@
+package ui
+
+import "github.com/devrei/it-support-workflow/internal/knowledge"
+
+func articleURL(id string) templ.SafeURL {
+	return templ.URL("/knowledge/" + id)
+}
+
+templ HowPage() {
+	<!doctype html>
+	<html lang="en">
+		<head>
+			<meta charset="utf-8"/>
+			<meta name="viewport" content="width=device-width, initial-scale=1"/>
+			<meta name="description" content="Architecture, AI boundaries, tools, and safety decisions behind the IT support workflow."/>
+			<title>How it works · IT Support Workflow</title>
+			<link rel="stylesheet" href="/assets/app.css"/>
+		</head>
+		<body>
+			<a class="skip-link" href="#how-it-works">Skip to architecture</a>
+			@SiteHeader("how")
+			<main class="explain-main">@HowItWorks()</main>
+			@SiteFooter()
+		</body>
+	</html>
+}
+
+templ KnowledgePage(articles []knowledge.Article, selected knowledge.Article, query string) {
+	<!doctype html>
+	<html lang="en">
+		<head>
+			<meta charset="utf-8"/>
+			<meta name="viewport" content="width=device-width, initial-scale=1"/>
+			<meta name="description" content="Browse the approved synthetic support guidance available to the IT support assistant."/>
+			<title>Knowledge base · IT Support Workflow</title>
+			<link rel="stylesheet" href="/assets/app.css"/>
+		</head>
+		<body>
+			<a class="skip-link" href="#knowledge-article">Skip to selected article</a>
+			@SiteHeader("knowledge")
+			<main class="knowledge-main">
+				<section class="knowledge-header" aria-labelledby="knowledge-title">
+					<div><p class="breadcrumb">Service operations <span aria-hidden="true">/</span> Approved guidance</p><h1 id="knowledge-title">Support knowledge</h1><p>Browse the same synthetic, version-controlled articles available to the AI retrieval tool.</p></div>
+					<form method="get" action="/knowledge" role="search">
+						<label for="knowledge-query">Search approved articles</label>
+						<div><input id="knowledge-query" name="q" value={ query } maxlength="120" placeholder="VPN, MFA, restricted access…"/><button type="submit">Search</button></div>
+					</form>
+				</section>
+				<div class="knowledge-browser">
+					<aside aria-label="Knowledge articles">
+						<div><p class="eyebrow">Approved articles</p><span>{ len(articles) }</span></div>
+						if len(articles) == 0 {
+							<p class="knowledge-empty">No approved articles matched “{ query }”.</p>
+						} else {
+							<nav>
+								for _, article := range articles {
+									<a href={ articleURL(article.ID) } class={ templ.KV("is-active", article.ID == selected.ID) }>
+										<span>{ article.Service }</span><strong>{ article.Title }</strong><small>{ article.ID }</small>
+									</a>
+								}
+							</nav>
+						}
+					</aside>
+					if selected.ID != "" {
+						<article id="knowledge-article" tabindex="-1">
+							<header><p class="eyebrow">{ selected.Service }</p><h2>{ selected.Title }</h2><div><span>Approved guidance</span><code>{ selected.ID }</code></div></header>
+							<div class="article-copy"><p>{ selected.Excerpt }</p></div>
+							<footer class="article-source"><div><span>Source file</span><code>{ selected.Source }</code></div><div><span>AI retrieval</span><strong>This exact passage is eligible for retrieval and citation.</strong></div></footer>
+						</article>
+					} else {
+						<section id="knowledge-article" class="knowledge-no-selection" tabindex="-1"><p>Try a different support term or clear the search.</p></section>
+					}
+				</div>
+			</main>
+			@SiteFooter()
+		</body>
+	</html>
+}
+
+templ HowItWorks() {
+	<section id="how-it-works" class="how-it-works" aria-labelledby="how-title" tabindex="-1">
+		<div class="section-heading">
+			<div>
+				<p class="eyebrow">Architecture for reviewers</p>
+				<h2 id="how-title">The model interprets. The workflow remains in control.</h2>
+			</div>
+			<p>The assistant is useful because it can retrieve approved guidance and choose bounded tools—not because it can bypass support policy.</p>
+		</div>
+		<ol class="architecture-flow">
+			<li><span>01</span><strong>Retrieve</strong><p>Search a small, approved support corpus and return cited passages to the model.</p></li>
+			<li><span>02</span><strong>Inspect</strong><p>Read synthetic account and device state through validated, session-scoped tools.</p></li>
+			<li><span>03</span><strong>Recommend</strong><p>Explain the likely issue and propose a next diagnostic step without silently changing state.</p></li>
+			<li><span>04</span><strong>Control</strong><p>Apply deterministic routing, human approval, permission checks, and an audit trail.</p></li>
+		</ol>
+		<div class="architecture-notes">
+			<div><p class="eyebrow">Available AI tools</p><p><code>search_knowledge</code> <code>lookup_account</code> <code>lookup_device</code></p></div>
+			<div><p class="eyebrow">Deliberate boundary</p><p>All people, systems, data, and actions are synthetic. The chat cannot make changes.</p></div>
+		</div>
+	</section>
+}

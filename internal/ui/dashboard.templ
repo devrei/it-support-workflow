@@ -1,0 +1,249 @@
+package ui
+
+import (
+	"fmt"
+	"strings"
+	"time"
+
+	"github.com/devrei/it-support-workflow/internal/support"
+)
+
+func ticketURL(id string) templ.SafeURL {
+	return templ.URL("/dashboard/tickets/" + id)
+}
+
+func actionURL(id string, action string) templ.SafeURL {
+	return templ.URL(fmt.Sprintf("/tickets/%s/%s", id, action))
+}
+
+func ticketClass(ticket support.Ticket, selected support.Ticket) string {
+	if ticket.ID == selected.ID {
+		return "ticket-link is-active"
+	}
+	return "ticket-link"
+}
+
+func initials(name string) string {
+	parts := strings.Fields(name)
+	if len(parts) == 0 {
+		return "?"
+	}
+	if len(parts) == 1 {
+		return strings.ToUpper(parts[0][:1])
+	}
+	return strings.ToUpper(parts[0][:1] + parts[len(parts)-1][:1])
+}
+
+func eventTime(value time.Time) string {
+	return value.Format("15:04 UTC")
+}
+
+func countUrgent(tickets []support.Ticket) int {
+	count := 0
+	for _, ticket := range tickets {
+		if ticket.Priority == "High" || ticket.Priority == "Critical" {
+			count++
+		}
+	}
+	return count
+}
+
+func countAwaitingApproval(tickets []support.Ticket) int {
+	count := 0
+	for _, ticket := range tickets {
+		if ticket.RequiresApproval && !ticket.Approved {
+			count++
+		}
+	}
+	return count
+}
+
+func countNewIntake(tickets []support.Ticket) int {
+	count := 0
+	for _, ticket := range tickets {
+		if ticket.Temporary {
+			count++
+		}
+	}
+	return count
+}
+
+templ DashboardPage(tickets []support.Ticket, selected support.Ticket) {
+	<!doctype html>
+	<html lang="en">
+		<head>
+			<meta charset="utf-8"/>
+			<meta name="viewport" content="width=device-width, initial-scale=1"/>
+			<meta name="description" content="A synthetic, human-in-the-loop IT support workflow demo."/>
+			<title>IT Support Workflow</title>
+			<link rel="stylesheet" href="/assets/app.css"/>
+			<script src="/assets/htmx.min.js" defer></script>
+			<script src="/assets/support-chat.js" defer></script>
+		</head>
+		<body>
+			<a class="skip-link" href="#workspace">Skip to ticket workspace</a>
+			@SiteHeader("agent")
+			<main class="dashboard-main">
+				<section class="operations-header" aria-labelledby="page-title">
+					<div>
+						<p class="breadcrumb">Service operations <span aria-hidden="true">/</span> My workspace</p>
+						<h1 id="page-title">Agent workspace</h1>
+						<p>Review assigned requests, SLA targets, policy decisions, approvals, and system activity.</p>
+					</div>
+					<div class="agent-card">
+						<span class="agent-avatar" aria-hidden="true">DA</span>
+						<div><strong>Demo agent</strong><span><i></i> Available · Tier 2 support</span></div>
+					</div>
+				</section>
+				@QueueMetrics(tickets)
+				@AppShell(tickets, selected)
+			</main>
+			@SiteFooter()
+			@SupportChat()
+		</body>
+	</html>
+}
+
+templ QueueMetrics(tickets []support.Ticket) {
+	<section class="queue-metrics" aria-label="Queue health">
+		<div><span>Open in my queue</span><strong>{ fmt.Sprintf("%02d", len(tickets)) }</strong><small>Assigned and new intake</small></div>
+		<div><span>High priority</span><strong>{ fmt.Sprintf("%02d", countUrgent(tickets)) }</strong><small>Review against SLA</small></div>
+		<div><span>Awaiting approval</span><strong>{ fmt.Sprintf("%02d", countAwaitingApproval(tickets)) }</strong><small>Human decision required</small></div>
+		<div><span>New requester intake</span><strong>{ fmt.Sprintf("%02d", countNewIntake(tickets)) }</strong><small>Session-scoped tickets</small></div>
+	</section>
+}
+
+templ AppShell(tickets []support.Ticket, selected support.Ticket) {
+	<div id="app-shell" class="app-shell">
+		<aside class="ticket-queue" aria-label="Ticket queue">
+			<div class="queue-heading">
+				<div><p class="eyebrow">My work</p><h2>Open tickets</h2></div>
+				<span>{ fmt.Sprintf("%02d", len(tickets)) }</span>
+			</div>
+			<div class="queue-context"><strong>All open</strong><span>Sorted by newest</span></div>
+			<nav>
+				for _, ticket := range tickets {
+					<a
+						class={ ticketClass(ticket, selected) }
+						href={ ticketURL(ticket.ID) }
+						hx-get={ ticketURL(ticket.ID) }
+						hx-target="#app-shell"
+						hx-swap="outerHTML"
+						hx-push-url="true"
+						if ticket.ID == selected.ID {
+							aria-current="page"
+						}
+					>
+						<div><span>{ ticket.ID }</span><span class={ "priority", "priority-" + strings.ToLower(ticket.Priority) }>{ ticket.Priority }</span></div>
+						<strong>{ ticket.Title }</strong>
+						<small>{ ticket.Requester } · { ticket.RequesterRole }</small>
+						<div class="ticket-route"><span>{ ticket.TicketType }</span><span>{ ticket.SLATarget } SLA</span></div>
+					</a>
+				}
+			</nav>
+		</aside>
+		@Workspace(selected)
+	</div>
+}
+
+templ Workspace(ticket support.Ticket) {
+	<section id="workspace" class="workspace" aria-labelledby="ticket-title" tabindex="-1" data-ticket-id={ ticket.ID }>
+		<header class="ticket-header">
+			<div>
+				<p class="breadcrumb">{ ticket.RoutingQueue } <span aria-hidden="true">/</span> { ticket.ID }</p>
+				<h2 id="ticket-title">{ ticket.Title }</h2>
+			</div>
+			<span class={ "status", "risk-" + strings.ToLower(ticket.Risk) }>{ ticket.Status }</span>
+		</header>
+		<nav class="ticket-tabs" aria-label="Ticket sections">
+			<a class="is-active" href={ ticketURL(ticket.ID) }>Overview</a>
+			<a href="#audit-title">Activity <span>{ len(ticket.Events) }</span></a>
+		</nav>
+
+		<div class="request-card">
+			<div class="avatar" aria-hidden="true">{ initials(ticket.Requester) }</div>
+			<div>
+				<p><strong>{ ticket.Requester }</strong><span>{ ticket.RequesterRole }</span></p>
+				<blockquote>{ ticket.Request }</blockquote>
+			</div>
+		</div>
+
+		<div class="workspace-section-heading"><p class="eyebrow">Ticket and system details</p><span>Read-only mock data</span></div>
+		<div class="facts" aria-label="Mock system lookup results">
+			<div><span>Priority</span><strong>{ ticket.Priority }</strong></div>
+			<div><span>Ticket type</span><strong>{ ticket.TicketType }</strong></div>
+			<div><span>Support level</span><strong>{ ticket.SupportLevel }</strong></div>
+			<div><span>Routing queue</span><strong>{ ticket.RoutingQueue }</strong></div>
+			<div><span>Response target</span><strong>{ ticket.SLATarget }</strong></div>
+			<div><span>Device</span><strong>{ ticket.Device }</strong></div>
+			<div><span>Account</span><strong>{ ticket.AccountState }</strong></div>
+			<div><span>Permission</span><strong><code>{ ticket.Permission }</code></strong></div>
+		</div>
+
+		<section class="proposal" aria-labelledby="proposal-title">
+			<div>
+				<p class="eyebrow">Proposed action</p>
+				<h3 id="proposal-title">{ ticket.ProposedAction }</h3>
+				<p>Risk: <strong>{ ticket.Risk }</strong> · Approval: <strong>
+					if ticket.RequiresApproval {
+						Required
+					} else {
+						Not required
+					}
+				</strong></p>
+			</div>
+			if ticket.RequiresApproval {
+				if ticket.Approved {
+					<div class="approved-mark"><span aria-hidden="true">✓</span> Approved</div>
+				} else {
+					<form
+						method="post"
+						action={ actionURL(ticket.ID, "approve") }
+						hx-post={ actionURL(ticket.ID, "approve") }
+						hx-target="#app-shell"
+						hx-swap="outerHTML"
+					>
+						<button type="submit">Approve simulated action</button>
+					</form>
+				}
+			}
+		</section>
+
+		<section class="audit" aria-labelledby="audit-title">
+			<div class="audit-heading">
+				<div><p class="eyebrow">Immutable history</p><h3 id="audit-title">Audit trail</h3></div>
+				if ticket.Temporary {
+					<form
+						method="post"
+						action={ actionURL(ticket.ID, "delete") }
+						hx-post={ actionURL(ticket.ID, "delete") }
+						hx-target="#app-shell"
+						hx-swap="outerHTML"
+					>
+						<button class="text-button" type="submit">Delete temporary ticket</button>
+					</form>
+				} else {
+					<form
+						method="post"
+						action={ actionURL(ticket.ID, "reset") }
+						hx-post={ actionURL(ticket.ID, "reset") }
+						hx-target="#app-shell"
+						hx-swap="outerHTML"
+					>
+						<button class="text-button" type="submit">Reset scenario</button>
+					</form>
+				}
+			</div>
+			<ol>
+				for _, event := range ticket.Events {
+					<li>
+						<time datetime={ event.At.Format(time.RFC3339) }>{ eventTime(event.At) }</time>
+						<div><strong>{ event.Action }</strong><span>{ event.Actor }</span><p>{ event.Detail }</p></div>
+					</li>
+				}
+			</ol>
+		</section>
+	</section>
+}
+
+
