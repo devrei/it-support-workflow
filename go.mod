@@ -1,6 +1,6 @@
 module github.com/devrei/it-support-workflow
 
-go 1.26.0
+go 1.26.12
 
 tool github.com/a-h/templ/cmd/templ
 
