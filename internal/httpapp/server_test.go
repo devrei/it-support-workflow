@@ -99,6 +99,8 @@ func TestFullPagesExposeAbsoluteSharingMetadata(t *testing.T) {
 				`<meta name="twitter:card" content="summary_large_image">`,
 				`<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">`,
 				test.title,
+				`<script src="/assets/theme.js"></script>`,
+				`data-theme-toggle`,
 			} {
 				if !strings.Contains(body, want) {
 					t.Fatalf("%s did not contain %q", test.path, want)
