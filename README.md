@@ -90,6 +90,10 @@ The repository keeps framework wiring separate from domain decisions:
 
 Comments document trust boundaries, migration compatibility, routing ownership, and non-obvious workflow intent. Straightforward rendering and data plumbing are left self-explanatory.
 
+## License
+
+This project is available under the [MIT License](LICENSE).
+
 ## Project layout
 
 ```text
