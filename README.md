@@ -71,6 +71,11 @@ sent to LangSmith; use synthetic data only. The default LangSmith project is
 usage limits and any model-provider charges are separate. The example uses
 local Ollama, not a hosted model, and does not change the browser assistant.
 
+For the code, start with [`index.js`](examples/langchain/index.js) for the CLI,
+[`support.js`](examples/langchain/support.js) for the tools and agent, and
+[`tracing.js`](examples/langchain/tracing.js) for the opt-in tracing boundary.
+[`support.test.js`](examples/langchain/support.test.js) covers those boundaries.
+
 ## Run locally
 
 Requirements: Go 1.26 or newer. The project pins templ as a Go tool and vendors HTMX 2.0.11, so Node and a JavaScript package manager are not required.

@@ -1,12 +1,14 @@
 import { createAgent, modelCallLimitMiddleware, tool } from "langchain";
 import { z } from "zod";
 
+// Only seeded fictional tickets are available; session-specific intakes stay out.
 const ticket = z.enum(["IT-1042", "IT-1047", "IT-1051"]);
 
 export function supportTools(port = 8080) {
   if (!Number.isInteger(port) || port < 1 || port > 65535) {
     throw new Error("NORTHSTAR_PORT must be a port number from 1 to 65535.");
   }
+  // Keep requests on the local server; it still validates every tool call.
   async function call(name, input) {
     const response = await fetch(`http://127.0.0.1:${port}/api/tools/${name}`, {
       method: "POST",

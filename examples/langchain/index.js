@@ -8,6 +8,7 @@ if (args.length > 1 || args.some((arg) => arg.startsWith("--"))) {
 }
 configureTracing(trace, "northstar-langchain");
 
+// Configure tracing before loading LangChain so inherited flags cannot opt in.
 const { ChatOllama } = await import("@langchain/ollama");
 const { supportAgent } = await import("./support.js");
 const model = new ChatOllama({ model: process.env.OLLAMA_MODEL || "gpt-oss:20b", temperature: 0 });
