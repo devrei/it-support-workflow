@@ -40,6 +40,37 @@ The compiled article corpus is also human-browsable at `/knowledge`. Each approv
 
 The landing-page capability illustrations and architecture-stage icons are AI-generated project assets. They depict the actual workflow concepts—intake routing, cited retrieval, read-only inspection, recommendations, and approval-gated action—and contain no real people, systems, or interface data.
 
+### Optional LangChain and LangSmith example
+
+[`examples/langchain/`](examples/langchain/) is a separate local experiment,
+not the website's assistant. It uses LangChain and Ollama with the existing
+read-only support tools. Lookups are restricted to the three seed tickets; it
+does not access browser-session intake tickets or execute changes.
+
+With the Go server running locally, Node.js 20.10 or later, and Ollama running
+with a tool-capable model installed:
+
+```sh
+cd examples/langchain
+npm ci
+OLLAMA_MODEL=gpt-oss:20b npm start
+npm test
+```
+
+Set `NORTHSTAR_PORT` if the server uses a port other than 8080. The optional
+question argument must describe a fictional scenario, for example
+`npm start -- "What should I check for IT-1042?"`. Model responses can be
+incorrect; compare tool results and citations before relying on them.
+
+LangSmith tracing is **off by default**, even if tracing is enabled in the
+shell. To opt in for a run, set `LANGSMITH_API_KEY` securely in your
+environment, then run `npm start -- --trace`. Never commit the key. Traces can
+contain your question, model responses, and tool inputs and outputs, which are
+sent to LangSmith; use synthetic data only. The default LangSmith project is
+`northstar-langchain` and can be changed with `LANGSMITH_PROJECT`. LangSmith
+usage limits and any model-provider charges are separate. The example uses
+local Ollama, not a hosted model, and does not change the browser assistant.
+
 ## Run locally
 
 Requirements: Go 1.26 or newer. The project pins templ as a Go tool and vendors HTMX 2.0.11, so Node and a JavaScript package manager are not required.

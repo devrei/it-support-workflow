@@ -23,3 +23,17 @@ jobs:
           git diff --exit-code
       - run: go test ./...
       - run: go build ./cmd/server
+  langchain-example:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: examples/langchain
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: examples/langchain/package-lock.json
+      - run: npm ci
+      - run: npm test
