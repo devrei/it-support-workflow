@@ -37,3 +37,16 @@ jobs:
           cache-dependency-path: examples/langchain/package-lock.json
       - run: npm ci
       - run: npm test
+  agent-framework-example:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: examples/agent-framework
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - run: python -m pip install uv
+      - run: uv sync --locked
+      - run: uv run --locked python -m unittest -v

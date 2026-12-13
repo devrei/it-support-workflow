@@ -18,6 +18,8 @@ node_modules/
 dist/
 build/
 coverage/
+examples/agent-framework/.venv/
+examples/agent-framework/__pycache__/
 
 # Editors and operating systems
 .DS_Store

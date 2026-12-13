@@ -40,6 +40,14 @@ The compiled article corpus is also human-browsable at `/knowledge`. Each approv
 
 The landing-page capability illustrations and architecture-stage icons are AI-generated project assets. They depict the actual workflow concepts—intake routing, cited retrieval, read-only inspection, recommendations, and approval-gated action—and contain no real people, systems, or interface data.
 
+### Experimental integrations
+
+The repository includes separate local experiments with
+[LangChain and LangSmith](#optional-langchain-and-langsmith-example) and
+[Microsoft Agent Framework](#experimental-microsoft-agent-framework-example).
+These examples explore agent orchestration using Northstar's read-only tools;
+they do not power the website's assistant.
+
 ### Optional LangChain and LangSmith example
 
 [`examples/langchain/`](examples/langchain/) is a separate local experiment,
@@ -75,6 +83,41 @@ For the code, start with [`index.js`](examples/langchain/index.js) for the CLI,
 [`support.js`](examples/langchain/support.js) for the tools and agent, and
 [`tracing.js`](examples/langchain/tracing.js) for the opt-in tracing boundary.
 [`support.test.js`](examples/langchain/support.test.js) covers those boundaries.
+
+### Experimental Microsoft Agent Framework example
+
+[`examples/agent-framework/`](examples/agent-framework/) is a separate Python
+example using Microsoft Agent Framework and local Ollama. It does not replace
+the website assistant or the LangChain example. The framework orchestrates
+model and tool calls; Northstar still validates the read-only requests and
+owns permissions, approval, and audit history. This CLI only recommends; it
+does not record approvals or perform changes. Lookups are limited to the three
+synthetic seed tickets, not browser-session intake tickets.
+
+With the Go server and Ollama running locally, Python 3.11 or newer,
+[`uv`](https://docs.astral.sh/uv/), and a tool-capable Ollama model installed:
+
+```sh
+cd examples/agent-framework
+uv sync --locked
+uv run --locked python main.py
+uv run --locked python -m unittest -v
+```
+
+The default model is `gpt-oss:20b`; choose another installed model with
+`--model` or `OLLAMA_MODEL`. Use `--port` or `NORTHSTAR_PORT` for a different
+local Northstar port, and optionally pass a fictional question, for example
+`uv run --locked python main.py "What should I check for IT-1042?"`.
+The CLI connects to Ollama at `127.0.0.1:11434`, displays successful tool
+results, and limits the framework to five tool-loop iterations followed by a
+final model response without tools. Agent Framework instrumentation is disabled
+for this example. Use synthetic data only and verify the recommendation and
+citations; model answers can be incorrect.
+
+Read [`main.py`](examples/agent-framework/main.py) for the local CLI and
+[`support.py`](examples/agent-framework/support.py) for the agent and tools.
+The framework's Ollama integration is currently a prerelease; the lockfile
+pins its dependencies.
 
 ## Run locally
 
